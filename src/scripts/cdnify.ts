@@ -1,12 +1,15 @@
 // user/repo@main
 // user/repo@version
 
+import { existsSync } from 'node:fs';
 import { reHTMLCSSResource, reJSDelivrMainURL } from './urls';
 import { readTxtFile } from './util';
 
 export default function (str: string, version: string, versionMap: Record<string, string>): string {
     const urlMap: Record<string, string> = {},
-        urlAssetsVersionMapCached = JSON.parse(readTxtFile('./dist/assets-version.json')) as Record<string, string>;
+        urlAssetsVersionMapCached = existsSync('./dist/assets-version.json')
+            ? (JSON.parse(readTxtFile('./dist/assets-version.json')) as Record<string, string>)
+            : {};
     for (const reRes of Array.from(str.matchAll(reHTMLCSSResource))) {
         if (reJSDelivrMainURL.test(reRes[1])) {
             const repo = reRes[1].match(reJSDelivrMainURL)!.groups!['repo'],

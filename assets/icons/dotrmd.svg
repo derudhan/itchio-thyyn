@@ -19,52 +19,41 @@
     </defs>
 
     <g mask="url(#rhodesFade)">
-        <!-- Top row: reticle dot + wide geometric stencil "dot" -->
         <g transform="translate(26, 10) skewX(-12)" fill="#fff">
-            <!-- Reticle dot (◉) aligned to x-height y=8..28 -->
             <path fill-rule="evenodd" d="M10 8A10 10 0 1 1 9.99 8ZM10 11.2A6.8 6.8 0 1 0 10.01 11.2Z"/>
             <circle cx="10" cy="18" r="3.4"/>
 
-            <!-- Lowercase d (joined bowl & stem + sharp top-left notch so it reads 100% as 'd') -->
             <g transform="translate(34, 0)">
                 <path fill-rule="evenodd" d="M32 0H38V28H5L0 23V13L5 8H32V0ZM7.5 13L5.8 14.7V21.3L7.5 23H32V13H7.5Z"/>
             </g>
 
-            <!-- Lowercase o (wide chamfered ring) -->
             <g transform="translate(86, 8)">
                 <path fill-rule="evenodd" d="M5 0H35L40 5V15L35 20H5L0 15V5L5 0ZM7.5 5L5.8 6.7V13.3L7.5 15H32.5L34.2 13.3V6.7L32.5 5H7.5Z"/>
             </g>
 
-            <!-- Lowercase t (tight machined break on left crossbar arm) -->
             <g transform="translate(140, 1)">
                 <rect x="0" y="7" width="8.5" height="5"/>
                 <path d="M11 0H17V7H29V12H17V20.5L19 22.5H28.5V27H16.5L11 21.5V0Z"/>
             </g>
 
-            <!-- Right-edge telemetry ticks -->
             <rect x="184" y="13" width="16" height="2" opacity="0.5"/>
             <rect x="204" y="13" width="5" height="2" opacity="0.34"/>
         </g>
 
-        <!-- Center tapered blade line with crisp notch break -->
         <polygon points="4,44 176,42.7 174,45.3 4,44" fill="url(#bladeFade)"/>
         <polygon points="182,42.7 260,44 180,45.3" fill="url(#bladeFade)"/>
 
-        <!-- Bottom row: heavy wide geometric stencil "RMD" -->
         <g transform="translate(22, 52) skewX(-12)" fill="#fff">
-            <!-- R (Rhodes-style open left bowl gap at top, solid leg & stem) -->
             <g transform="translate(0, 0)">
                 <rect x="0" y="0" width="9.5" height="32"/>
                 <path d="M12.5 0H53L62 7V13L54 19H12.5V12.5H48.5L52.2 9.8V9.2L48.5 6.5H12.5V0Z"/>
                 <polygon points="34,21.2 47.5,21.2 64,32 49,32"/>
             </g>
 
-            <!-- M (connected shoulders into pillars, sharp deep central V) -->
             <g transform="translate(78, 0)">
                 <path d="M0 32V0H13.5L36 20L58.5 0H72V32H62.5V11L39 31.5H33L9.5 11V32H0Z"/>
             </g>
 
-            <!-- D (single sleek top-left stencil cut; bottom joined cleanly to stem!) -->
             <g transform="translate(166, 0)">
                 <path d="M0 0H9.5V25.2H45L50.4 20V12L45 6.8H12.5V0H49L60 10V22L49 32H0V0Z"/>
             </g>

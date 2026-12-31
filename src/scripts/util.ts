@@ -1,6 +1,7 @@
 // File handling
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 const textEnc: BufferEncoding = 'utf-8';
 
 export function readTxtFile(path: string): string {
@@ -8,6 +9,8 @@ export function readTxtFile(path: string): string {
 }
 
 export function writeTxtFile(path: string, content: string): void {
+    const dir = dirname(path);
+    if (dir !== '.') mkdirSync(dir, { recursive: true });
     writeFileSync(path, content, textEnc);
 }
 

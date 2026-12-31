@@ -53,6 +53,7 @@ interface ProfileData {
         prtsLabel: string;
         region: string;
         gamesReleased: string;
+        gamesInProgress: string;
         progressLabel: string;
         deptTop: string;
         deptMid: string;
@@ -76,10 +77,16 @@ interface ProfileData {
         tag: string;
         badge: string;
         status: string;
+        note: string;
         ctaLabel: string;
         rows: MyrtleRow[];
     };
-    note: string;
+    footer: {
+        eyebrow: string;
+        title: string;
+        sourceLabel: string;
+        sourceUrl: string;
+    };
 }
 
 const SRC_DIR = resolve(import.meta.dirname, '..');
@@ -103,7 +110,7 @@ function getByPath(obj: unknown, path: string): string | number | undefined {
 
 function centerOut<T>(items: T[]): T[] {
     const out: T[] = [];
-    items.forEach((item, i) => (i % 2 === 0 ? out.push(item) : out.unshift(item)));
+    items.forEach((item, i) => (i > 0 && i % 2 === 0 ? out.unshift(item) : out.push(item)));
     return out;
 }
 
@@ -143,6 +150,7 @@ export function renderContent(): string {
     const data = JSON.parse(readFileSync(resolve(SRC_DIR, 'profile.json'), 'utf-8')) as ProfileData;
     const pkg = JSON.parse(readFileSync(resolve(SRC_DIR, '../package.json'), 'utf-8')) as {
         itchUsername: string;
+        version: string;
         author: { name: string };
     };
     const ctx = {
@@ -150,6 +158,7 @@ export function renderContent(): string {
         name: pkg.author.name,
         NAME: pkg.author.name.toUpperCase(),
         handle: pkg.itchUsername,
+        version: pkg.version.replace(/^v/i, ''),
     };
 
     const slots: Record<string, string> = {

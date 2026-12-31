@@ -14,10 +14,9 @@ function cmd(command: string, args: string[], errMsg: string): void {
         return files.map((file: string) => '  - ' + file).join('\n');
     }
 
-    function getModified(status: StatusResult, files: string[]): string[] {
-        return files.filter((file: string) => {
-            return status.modified.includes(file);
-        });
+    function getChanged(status: StatusResult, files: string[]): string[] {
+        const changed = new Set([...status.modified, ...status.not_added, ...status.created]);
+        return files.filter((file: string) => changed.has(file));
     }
 
     try {
@@ -57,15 +56,15 @@ function cmd(command: string, args: string[], errMsg: string): void {
                 'dist/styles.css',
                 'dist/i.css',
                 'dist/test.css',
-                'dist/i.woff2',
 
                 'dist/assets-version.json',
                 'dist/urls.txt',
             ],
-            distModified = getModified(status, distFiles),
-            srcModified = getModified(status, [
+            distModified = getChanged(status, distFiles),
+            srcModified = getChanged(status, [
                 'src/styles.css',
                 'src/content.html',
+                'src/profile.json',
                 'src/icons.txt',
                 'bun.lock',
                 'package.json',

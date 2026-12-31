@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { simpleGit } from 'simple-git';
 import cdnify from './cdnify';
 import {
@@ -22,7 +23,9 @@ type CSSTransforms = [CSSVarTransform, string[] | undefined];
         rawCSS = await nano(readTxtFile('./src/styles.css'), true),
         rawHTML = await html(),
         urlsAssets = [...new Set(getUrls(rawCSS + rawHTML))].filter((url) => reJSDelivrMainURL.test(url)),
-        urlAssetsVersionMapCached = JSON.parse(readTxtFile('./dist/assets-version.json')) as Record<string, string>,
+        urlAssetsVersionMapCached = existsSync('./dist/assets-version.json')
+            ? (JSON.parse(readTxtFile('./dist/assets-version.json')) as Record<string, string>)
+            : {},
         urlAssetsVersionMap: Record<string, string> = {},
         urlAssetsFresh: string[] = [];
 
@@ -50,15 +53,13 @@ type CSSTransforms = [CSSVarTransform, string[] | undefined];
 
     console.log('Building CSS...\n');
 
-    whyDoesItchIoProfilePageHave5120CharacterCountLimitButOtherPagesDontIDontUnderstand(
+    const cssParts = whyDoesItchIoProfilePageHave5120CharacterCountLimitButOtherPagesDontIDontUnderstand(
         await Promise.all(
             await getCSSRulesArr(
-                (
-                    [
-                        [col, ['--primary', '--icon-col', '--text-col']],
-                        [prop, ['--d']],
-                    ] as CSSTransforms[]
-                ).reduce((prev, val) => val[0](prev, val[1] || []), rawCSS),
+                ([[col, ['--medal-fill', '--medal-ring']], [prop, ['--d']]] as CSSTransforms[]).reduce(
+                    (prev, val) => val[0](prev, val[1] || []),
+                    rawCSS,
+                ),
 
                 function (rule) {
                     const selector = rule.selector,
@@ -90,9 +91,11 @@ type CSSTransforms = [CSSVarTransform, string[] | undefined];
             ),
         ),
         5120 - 30 - CDNImportTemplate.length,
-    ).forEach(async (arr: string[], i: number): Promise<void> => {
+    );
+
+    for (let i = 0; i < cssParts.length; i++) {
         const imported = i === 0,
-            css = await nano(arr.join(''));
+            css = await nano(cssParts[i].join(''));
         cssAll += css;
 
         console.log(imported ? '\nCSS character count:\n' : '', (imported ? 'imported' : 'main') + ':', css.length);
@@ -126,7 +129,9 @@ type CSSTransforms = [CSSVarTransform, string[] | undefined];
 `,
             );
         }
-    });
+    }
+
+    writeTxtFile('dist/assets-version.json', JSON.stringify(urlAssetsVersionMap, null, 4));
 
     writeTxtFile(
         'dist/urls.txt',

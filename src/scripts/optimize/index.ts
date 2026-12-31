@@ -12,7 +12,7 @@ export function whyDoesItchIoProfilePageHave5120CharacterCountLimitButOtherPages
         endLen += cssArr[i].length;
 
         if (endLen >= max) {
-            return [cssArr.slice(0, i), cssArr.slice(i)];
+            return [cssArr.slice(0, i + 1), cssArr.slice(i + 1)];
         }
     }
 

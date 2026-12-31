@@ -1,275 +1,112 @@
-<h1 align="center"> <img height="32" width="32" src="https://cdn.simpleicons.org/itchdotio/fff"/>
+<h1 align="center">
+  <img height="32" width="32" src="https://cdn.simpleicons.org/itchdotio/fff" alt="itch.io">
   <code>thyyn.itch.io</code>
 </h1>
 
 <div align="center">
 
-Source code & build pipeline for my itch.io profile page.
+Source code and build pipeline for my itch.io profile page.
 
-Main stylesheet: [`src/styles.css`](src/styles.css)
-｜
-Profile content: [`src/content.html`](src/content.html)
+Stylesheet: [`src/styles.css`](src/styles.css)
+|
+Template: [`src/content.html`](src/content.html)
+|
+Profile data: [`src/profile.json`](src/profile.json)
 
 <br>
 
-<img height="20" src="https://img.shields.io/github/actions/workflow/status/derudhan/itchio-thyyn/build.yml?branch=main&style=flat-square&label=build">
-<img height="20" src="https://img.shields.io/github/size/derudhan/itchio-thyyn/dist%2Fstyles.css?branch=main&style=flat-square&logo=css">
-<img height="20" src="https://img.shields.io/github/size/derudhan/itchio-thyyn/dist%2Fcontent.html?branch=main&style=flat-square&logo=html5&logoColor=white">
+<img height="20" src="https://img.shields.io/github/actions/workflow/status/derudhan/itchio-thyyn/build.yml?branch=main&style=flat-square&label=build" alt="build status">
+<img height="20" src="https://img.shields.io/github/size/derudhan/itchio-thyyn/dist%2Fstyles.css?branch=main&style=flat-square&logo=css" alt="dist/styles.css size">
+<img height="20" src="https://img.shields.io/github/size/derudhan/itchio-thyyn/dist%2Fcontent.html?branch=main&style=flat-square&logo=html5&logoColor=white" alt="dist/content.html size">
 <br><br>
-<img src="https://github.com/user-attachments/assets/b5544f13-1a02-4d78-bf43-7ec8d4f849b9" alt="">
+<img src="screenshots/1.0.0.webp" alt="thyyn.itch.io profile preview">
 
 </div>
 
 <br>
 
-## Page theme settings
+## itch.io Theme Settings
 
-Settings used in the itch.io profile page's theme editor.
+Settings configured in the itch.io profile theme editor:
 
-<table>
-<thead>
-<tr>
-<td colspan="2">
-  <b> Theme setting </b>
-</td>
-<td>
-  <b> Value </b>
-</td>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td rowspan="3"><b> Color </b></td>
-<td> BG </td>
-<td>
-
-  `#15141B`
-
-</td>
-</tr>
-
-<tr>
-<td> Text </td>
-<td>
-
-  `#E7E9E8` (match `--text` CSS variable)
-
-</td>
-</tr>
-
-<tr>
-<td> Link </td>
-<td>
-
-  `#EAEAEA` (match `--link` CSS variable)
-
-</td>
-</tr>
-
-
-<tr>
-<td rowspan="2"><b> Text </b></td>
-<td> Font </td>
-<td>
-
-  `Zen Kaku Gothic New`
-
-</td>
-</tr>
-
-<tr>
-<td> Size </td>
-<td>
-
-  `96`
-
-</td>
-</tr>
-
-
-<tr>
-<td rowspan="1"><b> Images </b></td>
-<td> Size </td>
-<td>
-
-  `Full width`
-
-</td>
-</tr>
-
-
-<tr>
-<td rowspan="2"> My Projects </td>
-<td> Layout </td>
-<td>
-
-  `Grid`
-
-</td>
-</tr>
-
-<tr>
-<td> B. Radius </td>
-<td>
-
-  `0`
-
-</td>
-</tr>
-
-
-<tr>
-<td rowspan="1"><b> Collections </b></td>
-<td> Layout </td>
-<td>
-
-  `List`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-<br>
+| Group | Setting | Value |
+| --- | --- | --- |
+| **Color** | BG | `#18191C` |
+| **Color** | Text | `#FFFFFF` |
+| **Color** | Link | `#0098DC` |
+| **Text** | Font | `Noto Sans` (`Oswald` is self-hosted in `assets/fonts/`) |
+| **Images** | Size | `Full width` |
+| **My Projects** | Layout | `Grid` |
+| **My Projects** | B. Radius | `0` |
+| **Collections** | Layout | `List` |
 
 ## Requirements
 
 - [git](https://git-scm.com/)
 - GitHub account
-- [Bun](https://bun.com/)
+- [Bun](https://bun.sh/)
+- [ffmpeg](https://ffmpeg.org/) (only required for `bun run optimize:assets`)
 
-## Installation
+## Local Development & Scripts
 
-0. Star this repository?? 👉👈 (optional)
-
-1. [Fork](https://github.com/derudhan/itchio-thyyn/fork) this repository, and clone your fork locally.
-
-1. Install the dependencies.
-    ```
-    bun install
-    ```
-
-1. Modify the [`src/styles.css`](src/styles.css) and/or the [`src/content.html`](src/content.html) to your liking.
-
-    See the [Development](#development) section.
-
-1. **(IMPORTANT)** Edit `package.json`, and bump the `version` field. e.g. from `1.2.0` to `1.3.0`.
-
-1. Build the CSS.
-    ```
-    bun run build
-    ```
-
-1. Test the CSS and the HTML first, by copy-pasting the content of `dist/test.css` and `dist/content.html` to your itch.io profile page.
-
-1. If everything's fine and ready, publish your updates.
-    ```
-    bun run publish
-    ```
-
-    And then copy-paste the CSS from `dist/styles.css` to your itch.io profile page's CSS field, and `dist/content.html` to your profile content, and save it.
-
-> [!IMPORTANT]
-> If you've only changed the HTML, there's no ***need to bump the version and publish the update*** via `bun run publish`, as that is only for the CSS updates.
->
-> You should, however, run the `bun run build`, and then commit and push the changes to the HTML files yourself.
-
-<br>
-
-## Development
-
-How I update and develop my profile page with its HTML and CSS.
-
-I use Firefox, because it has a nice CSS editor feature on its dev tool.
-
-1. Open your itch.io profile page. And clear out the custom CSS field (just clear it out, you don't need to save it).
-2. Open the Firefox Web Developer Tools by pressing <kbd>f12</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>.
-3. Go to the `Style Editor` tab, and import the CSS source file `src/styles.css`.
-
-   ![](https://github.com/user-attachments/assets/495e2981-a40e-4d8d-be08-33ddb3567a34)
-
-   You can start working with the CSS from here. And save your changes by pressing <kbd>Ctrl</kbd> + <kbd>S</kbd>.
-
-> [!IMPORTANT]
-> When importing CSS file that contains unicode characters (emojis, kanji, etc.) (like this CSS),
-> Firefox might break those characters.
->
-> To fix that:
-> 1. Open the CSS in your favourite text editor.
-> 2. Select and copy ALL of the content.
-> 3. Go back to the Firefox `Style Editor`, and paste over the imported CSS, **overwriting** it.
-
-As for editing the HTML, I just copy-paste the content of `src/content.html` to the `.user_profile.formatted` element on the `Inspector` tab. Edit it there, and copy it back to the `src/content.html` HTML file.
-
-<br>
-
-## Icons
-
-Most of the icons are from [Font Awesome](https://fontawesome.com/), that is merged, and subsetted ([`src/icons.txt`](src/icons.txt)).
+Install dependencies:
 
 ```sh
 bun install
-pip install fonttools brotli
-
-pyftmerge \
-  node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2 \
-  node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2 \
-  --output-file=merged.woff2 \
-  --verbose
-
-pyftsubset merged.woff2 \
-  --unicodes-file=src/icons.txt \
-  --flavor=woff2 \
-  --no-hinting \
-  --desubroutinize \
-  --ignore-missing-glyphs \
-  --ignore-missing-unicodes \
-  --output-file=dist/i.woff2 \
-  --verbose
-
-rm merged.woff2
 ```
 
-<br>
+Start the local preview server:
 
-## Why all these setup just for HTML and CSS??
+```sh
+bun run dev
+```
 
-CSS on itch.io's profile page is limited to only ***5120 characters***. And so, the whole build pipeline is made as a workaround for that limitation. The idea is:
+This fetches the live `thyyn.itch.io` page shell and serves it at `http://localhost:3000/` with hot-reload:
 
-1. If the CSS' characters count exceeded 5120, split it to two.
-2. One 'main' CSS, that will be copy-pasted directly onto the profile page.
-3. The other half of the CSS will be imported, using CSS' `@import`, via [jsDelivr](https://www.jsdelivr.com/). Hence the need of versioning, as jsDelivr caches aggressively.
+- `/` — live `src/styles.css` + rendered `src/content.html`
+- `/?built=1` — compiled `dist/test.css` + `dist/content.html`
+- `/?refresh=1` — re-fetch the itch.io page shell
 
-> [!WARNING]
-> Because of the nature of `@import` in CSS, it will cause [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content) on the profile page.
+Profile content (nav links, assistant, studio toggle, tech chips, featured games, medals, Myrtle dossier, and footer copy) lives in [`src/profile.json`](src/profile.json). Display name, itch.io username, and version are read from [`package.json`](package.json).
 
-<br>
-<br>
-<p align="center">
-  <a href="https://github.com/andregans/code_logotype"><img height="180" src="https://github.com/user-attachments/assets/0a28ddec-df94-4b22-b47c-0a0e42d54154"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/Aikoyori/ProgrammingVTuberLogos"><img height="180" src="https://github.com/user-attachments/assets/9480bf19-c897-4851-8d03-9beda531e3ee"></a>
-</p>
-<br>
-<br>
-<p align="center">
-<a href="https://www.star-history.com/?repos=derudhan%2Fitchio-thyyn&type=timeline&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=derudhan/itchio-thyyn&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=derudhan/itchio-thyyn&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=derudhan/itchio-thyyn&type=timeline&legend=top-left" />
- </picture>
-</a>
-</p>
+Available scripts:
 
-<br>
+| Command | Purpose |
+| --- | --- |
+| `bun run dev` | Local hot-reload preview server |
+| `bun run optimize:assets` | Convert `.png`/`.jpg`/`.jpeg` files in `assets/` to `.webp` via `ffmpeg` and update references in `src/` |
+| `bun run lint:styles` | Run Stylelint on `src/styles.css` |
+| `bun run lint:html` | Run ESLint on `src/content.html` |
+| `bun run lint:scripts` | Run ESLint on TypeScript scripts |
+| `bun run build` | Minify HTML/CSS, split CSS for itch.io's limit, and write `dist/` |
+| `bun run validate:css` | Validate compiled CSS in `dist/` with `csstree-validator` |
+| `bun run publish` | Validate, stage `dist/` and source edits, commit, tag `<version>`, and push |
+| `bun run audit` | Run `bun audit` |
 
-## License
+## Building & Publishing
 
-[MIT licensed](LICENSE) :)
+1. Bump `version` in `package.json`.
+2. Run `bun run build` and check `http://localhost:3000/?built=1` (or paste `dist/test.css` and `dist/content.html` into the itch.io editor to test).
+3. Commit any new or updated files under `assets/` or `src/scripts/` first, then run:
+   ```sh
+   bun run publish
+   ```
+   This validates `dist/`, stages `dist/` plus `src/styles.css`, `src/content.html`, `src/profile.json`, `package.json`, and `bun.lock`, commits `<version>`, creates the git tag, and pushes both.
+4. Paste `dist/styles.css` into the itch.io custom CSS field and `dist/content.html` into the profile content field, then save.
 
-- Originally forked from [`nndda/itchio-profile`](https://github.com/nndda/itchio-profile) by [nnda](https://nnda.dev)
-- CSS logo from [`andregans/code_logotype`](https://github.com/andregans/code_logotype) by [Andre Rio](https://github.com/andregans)
-- Bun logo from [`Aikoyori/ProgrammingVTuberLogos`](https://github.com/Aikoyori/ProgrammingVTuberLogos) by [Aikoyori](https://github.com/Aikoyori)
+## Why This Build Pipeline Exists
+
+itch.io limits profile custom CSS to **5,120 characters**. The build script splits the minified stylesheet into:
+
+1. `dist/styles.css` — stays under 5,120 characters and is pasted directly into itch.io.
+2. `dist/i.css` — holds the rest and is loaded via `@import` from [jsDelivr](https://www.jsdelivr.com/), pinned to the `package.json` version tag so cache invalidates cleanly on each release.
+
+Note: loading CSS via `@import` can cause a brief [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content) on initial page load.
+
+## Credits & License
+
+- **Code & build pipeline:** [MIT License](LICENSE) — forked from [`nndda/itchio-profile`](https://github.com/nndda/itchio-profile) by [nnda](https://nnda.dev).
+- **Arknights assets:** Operator art, avatar, anniversary medals, and Rhodes Island emblems are © Hypergryph / Yostar, sourced via [myrtle.moe](https://myrtle.moe) and [`Tumi0321/arknights-ui`](https://github.com/Tumi0321/arknights-ui). This is an unofficial fan profile theme and is not affiliated with Hypergryph or Yostar.
+- **Live profile card embed:** [myrtle.moe](https://myrtle.moe).
+- **Icons (`arrows-rotate.svg`, `share.svg`):** [Font Awesome Free](https://fontawesome.com/) ([CC BY 4.0](https://fontawesome.com/license/free)).
+- **Font:** [Oswald](https://fonts.google.com/specimen/Oswald) by Vernon Adams ([SIL OFL 1.1](https://openfontlicense.org/)).
