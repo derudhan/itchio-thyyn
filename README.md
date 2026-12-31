@@ -1,5 +1,5 @@
 <h1 align="center"> <img height="32" width="32" src="https://cdn.simpleicons.org/itchdotio/fff"/>
-  <code>nnda.itch.io</code>
+  <code>thyyn.itch.io</code>
 </h1>
 
 <div align="center">
@@ -12,22 +12,13 @@ Profile content: [`src/content.html`](src/content.html)
 
 <br>
 
-<img height="20" src="https://cdn.jsdelivr.net/gh/nndda/n@n/b.svg">
-<img height="20" src="https://img.shields.io/github/actions/workflow/status/nndda/itchio-profile/build.yml?branch=main&style=flat-square&label=build">
-<img height="20" src="https://img.shields.io/github/size/nndda/itchio-profile/dist%2Fstyles.css?branch=main&style=flat-square&logo=css">
-<img height="20" src="https://img.shields.io/github/size/nndda/itchio-profile/dist%2Fcontent.html?branch=main&style=flat-square&logo=html5&logoColor=white">
+<img height="20" src="https://img.shields.io/github/actions/workflow/status/derudhan/itchio-thyyn/build.yml?branch=main&style=flat-square&label=build">
+<img height="20" src="https://img.shields.io/github/size/derudhan/itchio-thyyn/dist%2Fstyles.css?branch=main&style=flat-square&logo=css">
+<img height="20" src="https://img.shields.io/github/size/derudhan/itchio-thyyn/dist%2Fcontent.html?branch=main&style=flat-square&logo=html5&logoColor=white">
 <br><br>
 <img src="https://github.com/user-attachments/assets/b5544f13-1a02-4d78-bf43-7ec8d4f849b9" alt="">
 
 </div>
-
-<br>
-
-## Devlog
-
-- May 28<sup>th</sup> 2026 — [Profile Page Updates: Time is Ticking...](https://itch.io/blog/1536605/profile-page-updates-time-is-ticking)
-- March 15<sup>th</sup> 2026 — [Profile Page Updates: Little Updates](https://itch.io/blog/1459365/profile-page-update-little-updates)
-- May 23<sup>rd</sup> 2025 — [Profile Page Updates: Documentation](https://itch.io/blog/950966/profile-page-updates-documentation)
 
 <br>
 
@@ -153,7 +144,7 @@ Settings used in the itch.io profile page's theme editor.
 
 0. Star this repository?? 👉👈 (optional)
 
-1. [Fork](https://github.com/nndda/itchio-profile/fork) this repository, and clone your fork locally.
+1. [Fork](https://github.com/derudhan/itchio-thyyn/fork) this repository, and clone your fork locally.
 
 1. Install the dependencies.
     ```
@@ -264,11 +255,11 @@ CSS on itch.io's profile page is limited to only ***5120 characters***. And so, 
 <br>
 <br>
 <p align="center">
-<a href="https://www.star-history.com/?repos=nndda%2Fitchio-profile&type=timeline&legend=bottom-right">
+<a href="https://www.star-history.com/?repos=derudhan%2Fitchio-thyyn&type=timeline&legend=bottom-right">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=nndda/itchio-profile&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=nndda/itchio-profile&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=nndda/itchio-profile&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=derudhan/itchio-thyyn&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=derudhan/itchio-thyyn&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=derudhan/itchio-thyyn&type=timeline&legend=top-left" />
  </picture>
 </a>
 </p>
@@ -279,5 +270,6 @@ CSS on itch.io's profile page is limited to only ***5120 characters***. And so, 
 
 [MIT licensed](LICENSE) :)
 
+- Originally forked from [`nndda/itchio-profile`](https://github.com/nndda/itchio-profile) by [nnda](https://nnda.dev)
 - CSS logo from [`andregans/code_logotype`](https://github.com/andregans/code_logotype) by [Andre Rio](https://github.com/andregans)
 - Bun logo from [`Aikoyori/ProgrammingVTuberLogos`](https://github.com/Aikoyori/ProgrammingVTuberLogos) by [Aikoyori](https://github.com/Aikoyori)
