@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" fill="none">
+    <defs>
+        <!-- Crisp negative cuts inside the central monolith spire -->
+        <mask id="spireCut">
+            <rect x="0" y="0" width="240" height="220" fill="#fff"/>
+            <!-- Circular halo bite carving dramatically around the reticle dot -->
+            <circle cx="120" cy="96" r="26" fill="#000"/>
+            <!-- Architectural lower shaft notch -->
+            <rect x="117.5" y="128" width="5" height="24" fill="#000"/>
+            <!-- Flanking structural step cuts -->
+            <polygon points="88,154 97,138 101,138 92,154" fill="#000"/>
+            <polygon points="152,154 143,138 139,138 148,154" fill="#000"/>
+        </mask>
+    </defs>
+
+    <!-- Seal 1: Delta Core (Rhodes Island triangle lineage + monolith spire + reticle dot) -->
+    <g fill="#fff">
+        <!-- Outer precision triangle frame (open bottom gap for dotRMD heraldry strip) -->
+        <path d="M120 8L228 202H12L120 8ZM120 26L27 193H213L120 26Z" fill-rule="evenodd" opacity="0.92"/>
+        <!-- Subtle inner guide chevron ticks -->
+        <path d="M120 44L176 144" stroke="#fff" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+        <path d="M120 44L64 144" stroke="#fff" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+
+        <!-- Apex small triangle (Rhodes nod) -->
+        <polygon points="120,28 128,42 112,42"/>
+
+        <!-- Twin diagonal hatch bars flanking apex -->
+        <polygon points="103,46 108,46 88,78 83,78" opacity="0.65"/>
+        <polygon points="94,46 98,46 80,75 76,75" opacity="0.35"/>
+        <polygon points="137,46 132,46 152,78 157,78" opacity="0.65"/>
+        <polygon points="146,46 142,46 160,75 164,75" opacity="0.35"/>
+
+        <!-- Stepped brutalist base platform -->
+        <polygon points="62,163 72,155 168,155 178,163"/>
+        <rect x="74" y="165" width="92" height="2" opacity="0.45"/>
+
+        <!-- Towering central monolith spire split by circular reticle halo -->
+        <g mask="url(#spireCut)">
+            <path d="M98 72L108 62H132L142 72L152 154H88L98 72Z"/>
+            <polygon points="82,154 90,122 96,122 91,154" opacity="0.72"/>
+            <polygon points="158,154 150,122 144,122 149,154" opacity="0.72"/>
+        </g>
+
+        <!-- Crowning concentric reticle-dot core (dot) -->
+        <path fill-rule="evenodd" d="M120 75A21 21 0 1 1 119.99 75ZM120 80.5A15.5 15.5 0 1 0 120.01 80.5Z"/>
+        <circle cx="120" cy="96" r="7.5"/>
+        <!-- Tiny horizontal sightline ticks inside halo -->
+        <rect x="94" y="94.5" width="6" height="3"/>
+        <rect x="140" y="94.5" width="6" height="3"/>
+
+        <!-- Bottom heraldry strip: corner triangles + crisp path-drawn dotRMD -->
+        <polygon points="44,177 51,189 37,189"/>
+        <polygon points="196,177 203,189 189,189"/>
+        <rect x="56" y="182.5" width="6" height="2" opacity="0.5"/>
+        <rect x="178" y="182.5" width="6" height="2" opacity="0.5"/>
+
+        <!-- Centered "dotRMD" vector glyphs (scale 0.80, width 110.4, cx=120) -->
+        <g transform="translate(64.8, 173) scale(0.80)">
+            <!-- d -->
+            <path fill-rule="evenodd" d="M13.5 0H18V24H4L0 20V12L4 8H13.5V0ZM5.5 12L4.4 13.1V18.9L5.5 20H13.5V12H5.5Z"/>
+            <!-- o -->
+            <path transform="translate(22, 8)" fill-rule="evenodd" d="M4 0H14L18 4V12L14 16H4L0 12V4L4 0ZM5.6 4L4.4 5.2V10.8L5.6 12H12.4L13.6 10.8V5.2L12.4 4H5.6Z"/>
+            <!-- t -->
+            <g transform="translate(44, 2)">
+                <rect x="0" y="6" width="3.8" height="4"/>
+                <path d="M5.2 0H9.4V6H13.2V10H9.4V17L10.6 18.2H13.2V22H8.8L5.2 18.4V0Z"/>
+            </g>
+            <!-- R -->
+            <g transform="translate(63, 0)">
+                <rect x="0" y="0" width="4.8" height="24"/>
+                <path d="M6.6 0H16.5L21 4V10L16.5 14H6.6V9.6H14.1L15.6 8.3V6.1L14.1 4.8H6.6V0Z"/>
+                <polygon points="10.5,15.2 15.8,15.2 21.2,24 15.4,24"/>
+            </g>
+            <!-- M -->
+            <path transform="translate(89, 0)" d="M0 24V0H5.8L12.5 12.2L19.2 0H25V24H20V8.2L14.1 18.8H10.9L5 8.2V24H0Z"/>
+            <!-- D -->
+            <path transform="translate(119, 0)" d="M0 0H4.8V19.6H11.2L13.6 17.2V6.8L11.2 4.4H6.6V0H13L19 5.8V18.2L13 24H0V0Z"/>
+        </g>
+    </g>
+</svg>

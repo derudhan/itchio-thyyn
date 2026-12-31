@@ -1,5 +1,6 @@
 import { watch } from 'node:fs';
 import { resolve, sep } from 'node:path';
+import { renderContent } from './render';
 
 const ROOT = resolve(import.meta.dirname, '../..'),
     PORT = Number(process.env.PORT) || 3000,
@@ -78,7 +79,7 @@ async function readLocalFiles(built: boolean, repoSlug: string): Promise<{ css: 
     const cssPath = resolve(ROOT, built ? 'dist/test.css' : 'src/styles.css'),
         htmlPath = resolve(ROOT, built ? 'dist/content.html' : 'src/content.html'),
         cssRaw = await Bun.file(cssPath).text(),
-        htmlRaw = await Bun.file(htmlPath).text();
+        htmlRaw = built ? await Bun.file(htmlPath).text() : renderContent();
     return {
         css: rewriteAssetUrls(cssRaw, repoSlug),
         html: rewriteAssetUrls(htmlRaw, repoSlug),

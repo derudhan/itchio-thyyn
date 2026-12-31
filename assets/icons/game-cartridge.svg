@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.5 2 23 28" fill="none">
+    <!-- Pure #fff monoline handheld game cartridge matching Arknights' hanger icon weight -->
+    <path
+        stroke="#fff"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M5.5 4.5C5.5 3.67 6.17 3 7 3H22.2V7.2H26.5V27.5C26.5 28.33 25.83 29 25 29H7C6.17 29 5.5 28.33 5.5 27.5V4.5Z"
+    />
+    <path
+        stroke="#fff"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        d="M8.8 7.2H18.6"
+    />
+    <rect
+        x="8.8"
+        y="11.2"
+        width="14.4"
+        height="10.4"
+        rx="1.2"
+        stroke="#fff"
+        stroke-width="1.9"
+        stroke-linejoin="round"
+    />
+    <path
+        fill="#fff"
+        d="M13.4 24.2H18.6L16 27L13.4 24.2Z"
+    />
+</svg>

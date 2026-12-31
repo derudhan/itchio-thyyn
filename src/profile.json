@@ -1,0 +1,89 @@
+{
+    "nav": {
+        "links": [{ "label": "derudhan.my.id/", "url": "https://derudhan.my.id/" }],
+        "cta": {
+            "label": "github.com/derudhan ↗",
+            "url": "https://github.com/derudhan"
+        }
+    },
+    "businessCard": {
+        "active": "2024-2026",
+        "assistant": {
+            "name": "Raidian",
+            "showImage": true,
+            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/assistant.png"
+        },
+        "studio": {
+            "useImage": true,
+            "top": "DOT",
+            "bottom": "RMD",
+            "logo": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/dotrmd.svg"
+        },
+        "prtsLabel": "DATA PROVIDED BY PRTS",
+        "region": "IDN",
+        "gamesReleased": "09",
+        "gamesInProgress": "02",
+        "progressLabel": "Project Archive Progress",
+        "deptTop": "INDIE",
+        "deptMid": "DEVELOPMENT",
+        "deptBottom": "DEPARTMENT",
+        "chips": [
+            { "label": "UNITY", "accent": true },
+            { "label": "GODOT" },
+            { "label": "C#" },
+            { "label": "CSS", "accent": true },
+            { "label": "2D" },
+            { "label": "3D" },
+            { "label": "VN", "accent": true },
+            { "label": "CARD" },
+            { "label": "ACT" },
+            { "label": "SIM", "accent": true },
+            { "label": "HOR" },
+            { "label": "JAM" }
+        ]
+    },
+    "doctor": {
+        "tag": "#2139",
+        "level": 120,
+        "roles": "Indie Game Developer",
+        "myrtleUid": "56722142",
+        "myrtleCardVersion": "1lqc8of",
+        "avatar": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/profile.png",
+        "watermark": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/rhodes-emblem.webp"
+    },
+    "featured": [
+        {
+            "name": "Rumah Rupa",
+            "tag": "WEB",
+            "url": "https://thyyn.itch.io/rumah-rupa",
+            "cover": "https://img.itch.zone/aW1nLzMwNDIxNzk2LnBuZw==/315x250%23c/DMDYoC.png"
+        },
+        {
+            "name": "Plushie Odyssey",
+            "tag": "PC",
+            "url": "https://embohtotally.itch.io/plushie-odessy",
+            "cover": "https://img.itch.zone/aW1nLzMyNjk0MTIyLnBuZw==/315x250%23c/SZuqC%2F.png"
+        },
+        {
+            "name": "LITTALE",
+            "tag": "JAM",
+            "url": "https://elendebina.itch.io/littale",
+            "cover": "https://img.itch.zone/aW1nLzI0MDYwMjc0LnBuZw==/315x250%23c/LcdSGQ.png"
+        }
+    ],
+    "medals": [
+        {
+            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/medals/1yr.png",
+            "title": "1st Year — One Year of Tenacity"
+        },
+        {
+            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/medals/2yr.png",
+            "title": "2nd Year — A Lookback On Two Years"
+        },
+        {
+            "label": "LV120",
+            "color": "cyan",
+            "title": "Doctor Level 120"
+        }
+    ]
+}

@@ -1,9 +1,10 @@
 import { minifyFragment } from '@swc/html';
-import { readTxtFile, writeTxtFile } from '../util';
+import { renderContent } from '../render';
+import { writeTxtFile } from '../util';
 import { num2alph } from './util';
 
 export default async function (): Promise<string> {
-    const htmlRaw = readTxtFile('src/content.html'),
+    const htmlRaw = renderContent(),
         customClassMap: Record<string, string> = {},
         rewritenHTML = new HTMLRewriter()
             .on('[class*="custom"]', {

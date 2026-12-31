@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 36" fill="none">
+    <!-- Tight left half of a gamepad sliced cleanly down x=22, pure monochrome #fff -->
+    <path
+        fill="#fff"
+        d="M8.5 5.4C11.2 2.6 15 2 19.5 2.6V5.4H8.5Z"
+    />
+    <path
+        fill="#fff"
+        fill-rule="evenodd"
+        d="M22 7H14.5C8.6 7 5.6 9.8 4.2 15.2L1.5 26.8C0.6 30.8 2.8 34 6.5 34C9.5 34 11.4 31.6 12.8 28.4L15.2 24.8H22V12.2H19.2V10.4H22V7ZM10.8 12H13.6V14.8H16.4V17.6H13.6V20.4H10.8V17.6H8V14.8H10.8V12Z"
+    />
+</svg>
