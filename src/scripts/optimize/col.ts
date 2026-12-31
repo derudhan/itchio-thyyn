@@ -3,37 +3,17 @@
 
 // color: #abc;
 
-export default ( function (
-  src: string,
-  except: string[] = [],
-): string {
+export default (function (src: string, except: string[] = []): string {
+    console.log('Optimizing variables...');
 
-  console.log("Optimizing variables...");
+    return src.matchAll(/(--[\w-]+):\s*(#\w+);?/g).reduce(
+        (prev: string, match: RegExpExecArray): string => {
+            const orig: string = match[0],
+                varProp: string = match[1],
+                varVal: string = match[2];
+            return !except.includes(varProp) ? prev.replace(orig, '').replaceAll(`var(${varProp})`, varVal) : prev;
+        },
 
-  return src
-    .matchAll(/(--[\w-]+):\s*(#\w+);?/g)
-    .reduce(
-      (
-        prev: string,
-        match: RegExpExecArray,
-      ): string => {
-
-        const
-          orig: string = match[0]
-        , varProp: string = match[1]
-        , varVal: string = match[2]
-        ;
-
-        return !except.includes(varProp) ?
-          prev
-            .replace(orig, "")
-            .replaceAll(`var(${varProp})`, varVal)
-            :
-          prev
-        ;
-      },
-
-      src
-    )
-  ;
-} as CSSVarTransform );
+        src,
+    );
+} as CSSVarTransform);

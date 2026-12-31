@@ -1,77 +1,50 @@
-import
-  postcss,
-  {
-    type Rule,
-    type AtRule,
-    type ChildNode,
-  }
-from "postcss";
+import postcss, { type AtRule, type ChildNode, type Rule } from 'postcss';
 
 type CSSRuleTransformFn = (rule: Rule) => Rule;
 
-function node2Str(
-  nodes: ChildNode[] = [],
-  transform: CSSRuleTransformFn,
-): string {
-  return nodes
-    .map((child: ChildNode): string => {
-        if (child.type === "decl") {
-          return child.toString() + ";";
-        }
+function node2Str(nodes: ChildNode[] = [], transform: CSSRuleTransformFn): string {
+    return nodes
+        .map((child: ChildNode): string => {
+            if (child.type === 'decl') {
+                return child.toString() + ';';
+            } else if (child.type === 'rule' || child.type === 'atrule') {
+                return getCSSRuleStr(child, transform);
+            }
 
-        else if (child.type === "rule" || child.type === "atrule") {
-          return getCSSRuleStr(child, transform);
-        }
-
-        return "";
-      })
-    .join(" ");
+            return '';
+        })
+        .join(' ');
 }
 
-function getCSSRuleStr(
-  node: Rule | AtRule | ChildNode,
-  transform: CSSRuleTransformFn,
-): string {
+function getCSSRuleStr(node: Rule | AtRule | ChildNode, transform: CSSRuleTransformFn): string {
+    if (node.type === 'rule') {
+        if (transform) node = transform(node);
+        return `${node.selector} { ${node2Str(node.nodes, transform)} }`;
+    } else if (node.type === 'atrule') {
+        return `@${node.name} ${node.params} { ${node2Str(node.nodes, transform)} }`;
+    }
 
-  if (node.type === "rule") {
-    if (transform) node = transform(node);
-    return `${node.selector} { ${node2Str(node.nodes, transform)} }`;
-  }
-
-  else if (node.type === "atrule") {
-    return `@${node.name} ${node.params} { ${node2Str(node.nodes, transform)} }`;
-  }
-
-  return "";
+    return '';
 }
 
-export async function getCSSRulesArr(
-  rawCSS: string,
-  transform: CSSRuleTransformFn,
-): Promise<string[]> {
-  return postcss
-    .parse(rawCSS, { from: undefined })
-    .nodes
-    .map((node: ChildNode) => {
-      return getCSSRuleStr(node!, transform);
-    })
-    .filter((str: string) => str.trim().length > 0)
-  ;
+export async function getCSSRulesArr(rawCSS: string, transform: CSSRuleTransformFn): Promise<string[]> {
+    return postcss
+        .parse(rawCSS, { from: undefined })
+        .nodes.map((node: ChildNode) => {
+            return getCSSRuleStr(node!, transform);
+        })
+        .filter((str: string) => str.trim().length > 0);
 }
 
-export function num2alph(
-  num: number,
-): string {
+export function num2alph(num: number): string {
+    num++;
 
-  num++;
+    let output = '';
 
-  let output = "";
+    while (num > 0) {
+        output = String.fromCharCode(97 + (--num % 26)) + output;
+        num = Math.floor(num / 26);
+    }
 
-  while (num > 0) {
-    output = String.fromCharCode(97 + (--num % 26)) + output;
-    num = Math.floor(num / 26);
-  }
-
-  return output;
-
-};
+    return output;
+}
