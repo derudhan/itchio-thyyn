@@ -1,83 +1,84 @@
 {
-  "itchUsername": "nnda",
-  "version": "1.14.2",
-  "name": "nnda-itchio-profile",
-  "description": "HTML & CSS source code and build pipelines for my itch.io profile page's content.",
-  "author": {
-    "name": "nnda",
-    "email": "talk@nnda.dev",
-    "url": "https://nnda.dev"
-  },
-  "homepage": "https://github.com/nndda/itchio-profile#readme",
-  "license": "MIT",
-  "private": true,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nndda/itchio-profile.git"
-  },
-  "bugs": {
-    "url": "https://github.com/nndda/itchio-profile/issues"
-  },
-  "scripts": {
-    "build": "bun src/scripts/build.ts",
-    "publish": "bun src/scripts/publish.ts",
-    "subset-icons": "python src/scripts/subset-icons.py",
-    "lint:scripts": "eslint --config src/config/eslint.config.ts .",
-    "lint:styles": "stylelint --config src/config/stylelint.config.ts src/styles.css",
-    "lint:html": "eslint --config src/config/eslint.html.config.ts src/content.html",
-    "validate:css": "bunx csstree-validator dist/ --reporter gnu",
-    "screenshot": "bun src/scripts/tests/screenshot.ts",
-    "test:assets": "bun src/scripts/tests/url.ts",
-    "audit": "bun audit --ignore=GHSA-vfj7-8cjw-p6xm"
-  },
-  "dependencies": {
-    "@fortawesome/fontawesome-free": "^7.3.1"
-  },
-  "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
-    "@eslint/compat": "^2.1.1",
-    "@eslint/js": "^10.0.1",
-    "@html-eslint/eslint-plugin": "^0.66.1",
-    "@octokit/core": "^7.0.8",
-    "@swc/html": "^1.16.18",
-    "@types/bun": "^1.4.3",
-    "@types/node": "^26.6.5",
-    "autoprefixer": "^10.6.1",
-    "css": "^3.0.0",
-    "cssnano": "^9.8.0",
-    "cssnano-preset-advanced": "^9.7.0",
-    "csstree-validator": "^4.0.1",
-    "eslint": "^10.12.0",
-    "globals": "^17.13.0",
-    "jiti": "^2.7.0",
-    "lefthook": "^2.2.2",
-    "lighthouse": "^13.5.0",
-    "postcss": "^8.5.30",
-    "puppeteer": "^25.13.0",
-    "simple-git": "^4.0.2",
-    "stylelint": "^17.16.0",
-    "stylelint-config-recess-order": "^7.8.0",
-    "stylelint-config-standard": "^40.0.0",
-    "stylelint-no-unsupported-browser-features": "^8.1.2",
-    "stylelint-order": "^8.1.2",
-    "stylelint-use-nesting": "^6.0.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2"
-  },
-  "overrides": {
-    "brace-expansion": "^5.0.12",
-    "decode-uri-component": "^0.5.0",
-    "fast-uri": "^4.2.2",
-    "flatted": "^3.4.4",
-    "js-yaml": "^5.4.3",
-    "nanoid": "^6.0.2",
-    "picomatch": "^4.0.7",
-    "postcss": "^8.5.29",
-    "svgo": "^4.1.0"
-  },
-  "engines": {
-    "bun": "1.4.3"
-  },
-  "packageManager": "bun@1.4.3"
+    "itchUsername": "thyyn",
+    "version": "1.14.2",
+    "name": "thyyn-itchio-profile",
+    "description": "HTML & CSS source code and build pipelines for my itch.io profile page's content.",
+    "author": {
+        "name": "Thyyn",
+        "email": "71202735+derudhan@users.noreply.github.com",
+        "url": "https:derudhan.co.id"
+    },
+    "homepage": "https://github.com/derudhan/itchio-thyyn#readme",
+    "license": "MIT",
+    "private": true,
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/derudhan/itchio-thyyn.git"
+    },
+    "bugs": {
+        "url": "https://github.com/derudhan/itchio-thyyn/issues"
+    },
+    "scripts": {
+        "dev": "bun src/scripts/dev.ts",
+        "build": "bun src/scripts/build.ts",
+        "publish": "bun src/scripts/publish.ts",
+        "subset-icons": "python src/scripts/subset-icons.py",
+        "lint:scripts": "eslint --config src/config/eslint.config.ts .",
+        "lint:styles": "stylelint --config src/config/stylelint.config.ts src/styles.css",
+        "lint:html": "eslint --config src/config/eslint.html.config.ts src/content.html",
+        "validate:css": "bunx csstree-validator dist/ --reporter gnu",
+        "screenshot": "bun src/scripts/tests/screenshot.ts",
+        "test:assets": "bun src/scripts/tests/url.ts",
+        "audit": "bun audit --ignore=GHSA-vfj7-8cjw-p6xm"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^7.3.1"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^21.2.3",
+        "@commitlint/config-conventional": "^21.2.3",
+        "@eslint/compat": "^2.1.1",
+        "@eslint/js": "^10.0.1",
+        "@html-eslint/eslint-plugin": "^0.66.1",
+        "@octokit/core": "^7.0.8",
+        "@swc/html": "^1.16.18",
+        "@types/bun": "^1.4.3",
+        "@types/node": "^26.6.5",
+        "autoprefixer": "^10.6.1",
+        "css": "^3.0.0",
+        "cssnano": "^9.8.0",
+        "cssnano-preset-advanced": "^9.7.0",
+        "csstree-validator": "^4.0.1",
+        "eslint": "^10.12.0",
+        "globals": "^17.13.0",
+        "jiti": "^2.7.0",
+        "lefthook": "^2.2.2",
+        "lighthouse": "^13.5.0",
+        "postcss": "^8.5.30",
+        "puppeteer": "^25.13.0",
+        "simple-git": "^4.0.2",
+        "stylelint": "^17.16.0",
+        "stylelint-config-recess-order": "^7.8.0",
+        "stylelint-config-standard": "^40.0.0",
+        "stylelint-no-unsupported-browser-features": "^8.1.2",
+        "stylelint-order": "^8.1.2",
+        "stylelint-use-nesting": "^6.0.2",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.71.2"
+    },
+    "overrides": {
+        "brace-expansion": "^5.0.12",
+        "decode-uri-component": "^0.5.0",
+        "fast-uri": "^4.2.2",
+        "flatted": "^3.4.4",
+        "js-yaml": "^5.4.3",
+        "nanoid": "^6.0.2",
+        "picomatch": "^4.0.7",
+        "postcss": "^8.5.29",
+        "svgo": "^4.1.0"
+    },
+    "engines": {
+        "bun": "1.4.3"
+    },
+    "packageManager": "bun@1.4.3"
 }
