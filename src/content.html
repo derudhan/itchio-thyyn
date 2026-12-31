@@ -5,12 +5,11 @@
 -->
 
 <div class="custom-nav">
-    <div class="custom-nav-links">
-        <span class="custom-nav-handle">{{handle}}</span>
+    <div>
+        <span>{{handle}}</span>
         <!-- @nav-links -->
     </div>
     <a
-        class="custom-nav-important"
         href="{{nav.cta.url}}"
         target="_blank"
         rel="noopener"
@@ -20,69 +19,47 @@
 </div>
 
 <div class="custom-biz">
-    <img
-        class="custom-biz-watermark"
-        src="{{doctor.watermark}}"
-    >
     <!-- @assistant-image -->
 
     <div class="custom-biz-left">
         <div class="custom-biz-split">
-            <span class="custom-biz-split-key">Active</span>
-            <span class="custom-biz-split-val">{{businessCard.active}}</span>
+            <span>Active</span>
+            <span>{{businessCard.active}}</span>
         </div>
 
-        <div class="custom-biz-dots">
-            <span class="custom-biz-dot"></span>
-            <span class="custom-biz-dot"></span>
-            <span class="custom-biz-cross">&times;</span>
-        </div>
+        <div class="custom-biz-dots">&times;</div>
 
         <div class="custom-biz-assistant">
-            <span class="custom-biz-pill">Assistant</span>
-            <div class="custom-biz-name">{{businessCard.assistant.name}}</div>
+            <span>Assistant</span>
+            <div>{{businessCard.assistant.name}}</div>
         </div>
 
         <div class="custom-biz-meta">
             <!-- @studio -->
-            <div class="custom-biz-prts">{{businessCard.prtsLabel}}</div>
-            <div class="custom-biz-dash">&mdash;</div>
-            <div class="custom-biz-region">{{businessCard.region}}</div>
+            <div>{{businessCard.prtsLabel}}</div>
+            <div>&mdash;</div>
+            <div>{{businessCard.region}}</div>
         </div>
 
         <div class="custom-biz-stat">
-            <img
-                class="custom-biz-stat-icon"
-                src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/game-cartridge.svg"
-            >
-            <div class="custom-biz-stat-text">
-                <span class="custom-biz-stat-label">Games Released</span>
-                <span class="custom-biz-stat-num">{{businessCard.gamesReleased}}</span>
+            <div>
+                <span>Games Released</span>
+                <span>{{businessCard.gamesReleased}}</span>
             </div>
         </div>
 
         <div class="custom-biz-progress">
-            <span class="custom-biz-progress-key">{{businessCard.progressLabel}}</span>
+            <span>{{businessCard.progressLabel}}</span>
             <span class="custom-biz-progress-dept">
-                <img
-                    class="custom-biz-progress-icon"
-                    src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/half-gamepad.svg"
-                >
-                <span class="custom-biz-progress-dept-text">
-                    <span class="custom-biz-dept-line">{{businessCard.deptTop}}</span>
-                    <span class="custom-biz-dept-line">{{businessCard.deptMid}}</span>
-                    <span class="custom-biz-dept-tag">{{businessCard.deptBottom}}</span>
+                <span>
+                    <span>{{businessCard.deptTop}}</span>
+                    <span>{{businessCard.deptMid}}</span>
+                    <b>{{businessCard.deptBottom}}</b>
                 </span>
             </span>
         </div>
 
-        <div class="custom-biz-bigcount">
-            <img
-                class="custom-biz-refresh"
-                src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/arrows-rotate.svg"
-            >
-            <span class="custom-biz-big-num">{{businessCard.gamesInProgress}}</span>
-        </div>
+        <div class="custom-biz-bigcount">{{businessCard.gamesInProgress}}</div>
 
         <div class="custom-biz-chips">
             <!-- @chips -->
@@ -91,50 +68,32 @@
 
     <div class="custom-biz-right">
         <div class="custom-id-card">
-            <div class="custom-id-bg">
-                <img
-                    class="custom-id-watermark"
-                    src="{{doctor.watermark}}"
-                >
-            </div>
+            <div class="custom-id-bg">&nbsp;</div>
             <a
                 class="custom-id-share"
                 href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
                 target="_blank"
                 rel="noopener"
-            >
-                <img src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/share.svg">
-            </a>
+            >&nbsp;</a>
             <div class="custom-id-avatar-wrap">
-                <img
-                    class="custom-id-avatar"
-                    src="{{doctor.avatar}}"
-                >
-                <div class="custom-id-lv">
-                    <span class="custom-id-lv-num">{{doctor.level}}</span>
-                    <span class="custom-id-lv-lbl">LV</span>
+                <img src="{{doctor.avatar}}">
+                <div>
+                    <span>{{doctor.level}}</span>
+                    <span>LV</span>
                 </div>
             </div>
             <div class="custom-id-info">
-                <div class="custom-id-name">
+                <div>
                     <strong>{{name}}</strong><span>{{doctor.tag}}</span>
                 </div>
-                <div class="custom-id-roles">{{doctor.roles}}</div>
+                <div>{{doctor.roles}}</div>
             </div>
         </div>
 
         <div class="custom-featured-card">
             <div class="custom-featured-label">
-                <img
-                    class="custom-featured-refresh"
-                    src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/arrows-rotate.svg"
-                >
-                <img
-                    class="custom-featured-icon"
-                    src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/squad-rooks.webp"
-                >
-                <div class="custom-featured-title">Featured Unit</div>
-                <div class="custom-featured-sub">SUPPORT UNIT</div>
+                <div>Featured Unit</div>
+                <div>SUPPORT UNIT</div>
             </div>
             <div class="custom-featured-slots">
                 <!-- @featured -->
@@ -149,10 +108,9 @@
 
 <div class="custom-myrtle">
     <div class="custom-myrtle-head">
-        <div class="custom-myrtle-head-left">
-            <span class="custom-myrtle-tag">{{myrtle.tag}}</span>
+        <div>
+            <span>{{myrtle.tag}}</span>
             <a
-                class="custom-myrtle-url"
                 href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
                 target="_blank"
                 rel="noopener"
@@ -160,12 +118,11 @@
                 myrtle.moe/user/{{doctor.myrtleUid}}
             </a>
         </div>
-        <span class="custom-myrtle-badge">{{myrtle.badge}}</span>
+        <span>{{myrtle.badge}}</span>
     </div>
 
     <div class="custom-myrtle-body">
         <a
-            class="custom-myrtle-card"
             href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
             target="_blank"
             rel="noopener"
@@ -173,11 +130,8 @@
             <img src="https://myrtle.moe/api/og/user/{{doctor.myrtleUid}}?v={{doctor.myrtleCardVersion}}">
         </a>
 
-        <div class="custom-myrtle-panel">
-            <div class="custom-myrtle-status">
-                <span class="custom-myrtle-dot"></span>
-                <span>{{myrtle.status}}</span>
-            </div>
+        <div>
+            <div class="custom-myrtle-status">{{myrtle.status}}</div>
 
             <div class="custom-myrtle-rows">
                 <!-- @myrtle-rows -->
@@ -186,7 +140,6 @@
             <div class="custom-myrtle-note">{{myrtle.note}}</div>
 
             <a
-                class="custom-myrtle-cta"
                 href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
                 target="_blank"
                 rel="noopener"
@@ -198,18 +151,14 @@
 </div>
 
 <div class="custom-archive-head">
-    <div class="custom-archive-bar">
+    <div>
         <div class="custom-archive-progress">
-            <span class="custom-archive-key">Deployed Projects</span>
-            <span class="custom-archive-dept">
-                <img
-                    class="custom-archive-icon"
-                    src="https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/half-archive.svg"
-                >
-                <span class="custom-archive-dept-text">
-                    <span class="custom-archive-dept-line">GAME</span>
-                    <span class="custom-archive-dept-line">ARCHIVE</span>
-                    <span class="custom-archive-dept-tag">DEPARTMENT</span>
+            <span>Deployed Projects</span>
+            <span>
+                <span>
+                    <span>GAME</span>
+                    <span>ARCHIVE</span>
+                    <b>DEPARTMENT</b>
                 </span>
             </span>
         </div>
@@ -217,10 +166,10 @@
 </div>
 
 <div class="custom-footer">
-    <div class="custom-footer-info">
-        <div class="custom-footer-eyebrow">{{footer.eyebrow}}</div>
-        <div class="custom-footer-title">{{footer.title}}</div>
-        <div class="custom-footer-sub">
+    <div>
+        <div>{{footer.eyebrow}}</div>
+        <div>{{footer.title}}</div>
+        <div>
             itch.io terminal CSS &middot; base by&nbsp;<a
                 href="https://github.com/nndda/itchio-profile"
                 target="_blank"
@@ -232,15 +181,14 @@
             >myrtle.moe</a>
         </div>
     </div>
-    <div class="custom-footer-actions">
+    <div>
         <a
-            class="custom-footer-cta"
             href="{{footer.sourceUrl}}"
             target="_blank"
             rel="noopener"
         >
             {{footer.sourceLabel}}
         </a>
-        <span class="custom-footer-ver">PRTS v{{version}}</span>
+        <span>PRTS v{{version}}</span>
     </div>
 </div>

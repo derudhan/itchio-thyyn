@@ -166,35 +166,30 @@ export function renderContent(): string {
             .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
             .join('\n'),
         chips: data.businessCard.chips
-            .map((c) => `<span class="custom-biz-chip${c.accent ? ' custom-chip-accent' : ''}">${esc(c.label)}</span>`)
+            .map((c) => `<span${c.accent ? ' class="custom-chip-accent"' : ''}>${esc(c.label)}</span>`)
             .join('\n'),
         featured: data.featured
             .map(
                 (f) =>
-                    `<a class="custom-featured-slot" href="${esc(f.url)}" target="_blank" rel="noopener">` +
+                    `<a href="${esc(f.url)}" target="_blank" rel="noopener">` +
                     `<img src="${esc(f.cover)}">` +
-                    `<span class="custom-slot-tag">${esc(f.tag)}</span>` +
-                    `<span class="custom-slot-name">${esc(f.name)}</span>` +
+                    `<span>${esc(f.tag)}</span>` +
+                    `<span>${esc(f.name)}</span>` +
                     `</a>`,
             )
             .join('\n'),
         medals: renderMedals(data.medals),
         studio: data.businessCard.studio.useImage
-            ? `<img class="custom-biz-studio-logo" src="${esc(data.businessCard.studio.logo)}">`
+            ? `<img src="${esc(data.businessCard.studio.logo)}">`
             : `<div class="custom-biz-studio">${esc(data.businessCard.studio.top)}<br>${esc(data.businessCard.studio.bottom)}</div>`,
         'assistant-image':
             data.businessCard.assistant.showImage && data.businessCard.assistant.image
-                ? `<div class="custom-biz-operator-stage"><img class="custom-biz-operator" src="${esc(data.businessCard.assistant.image)}"></div>`
+                ? `<div class="custom-biz-operator-stage"><img src="${esc(data.businessCard.assistant.image)}"></div>`
                 : '',
         'myrtle-rows': data.myrtle.rows
             .map((r) => {
-                const tone = r.tone ? ` custom-tone-${esc(r.tone)}` : '';
-                return (
-                    `<div class="custom-myrtle-row">` +
-                    `<span class="custom-myrtle-row-k">${esc(r.key)}</span>` +
-                    `<span class="custom-myrtle-row-v${tone}">${esc(r.value)}</span>` +
-                    `</div>`
-                );
+                const tone = r.tone ? ` class="custom-tone-${esc(r.tone)}"` : '';
+                return `<div><span>${esc(r.key)}</span><span${tone}>${esc(r.value)}</span></div>`;
             })
             .join('\n'),
     };

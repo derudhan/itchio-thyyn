@@ -49,7 +49,12 @@ type CSSTransforms = [CSSVarTransform, string[] | undefined];
 
     console.log('Building HTML...\n');
 
-    writeTxtFile('dist/content.html', cdnify(rawHTML, version, urlAssetsVersionMap));
+    const builtHTML = cdnify(rawHTML, version, urlAssetsVersionMap);
+    console.log('HTML character count:', builtHTML.length, '/ 5000\n');
+    if (builtHTML.length > 5000) {
+        throw new Error(`dist/content.html exceeds itch.io's 5000-character limit (${builtHTML.length} chars)`);
+    }
+    writeTxtFile('dist/content.html', builtHTML);
 
     console.log('Building CSS...\n');
 
@@ -100,10 +105,11 @@ type CSSTransforms = [CSSVarTransform, string[] | undefined];
 
         console.log(imported ? '\nCSS character count:\n' : '', (imported ? 'imported' : 'main') + ':', css.length);
 
-        writeTxtFile(
-            'dist/' + (imported ? 'i.css' : 'styles.css'),
-            (imported ? '' : CDNImportTemplate) + cdnify(css, version, urlAssetsVersionMap),
-        );
+        const outCss = (imported ? '' : CDNImportTemplate) + cdnify(css, version, urlAssetsVersionMap);
+        if (!imported && outCss.length > 5120) {
+            throw new Error(`dist/styles.css exceeds itch.io's 5120-character limit (${outCss.length} chars)`);
+        }
+        writeTxtFile('dist/' + (imported ? 'i.css' : 'styles.css'), outCss);
 
         if (!imported) {
             console.log(' total:', cssAll.length);

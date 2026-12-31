@@ -34,6 +34,11 @@ export default async function (): Promise<string> {
                     }
                 },
             })
+            .on('a[rel]', {
+                element(a) {
+                    a.removeAttribute('rel');
+                },
+            })
             .on('img', {
                 element(img) {
                     if (img.getAttribute('alt')?.trim() === '') {
