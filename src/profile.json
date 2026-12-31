@@ -43,7 +43,7 @@
         ]
     },
     "doctor": {
-        "tag": "#2139",
+        "tag": "#seth",
         "level": 120,
         "roles": "Indie Game Developer",
         "myrtleUid": "56722142",
@@ -85,5 +85,17 @@
             "color": "cyan",
             "title": "Doctor Level 120"
         }
-    ]
+    ],
+    "myrtle": {
+        "tag": "PRTS // MYRTLE.MOE DOSSIER",
+        "badge": "ARKNIGHTS · EN SERVER",
+        "status": "ARKNIGHTS PROFILE // VERIFIED",
+        "note": "Fellow Doctor? Feel free to add me in-game or check my full roster on Myrtle.",
+        "ctaLabel": "OPEN FULL MYRTLE.MOE PROFILE ↗",
+        "rows": [
+            { "key": "DOCTOR", "value": "Thyyn#2139" },
+            { "key": "UID", "value": "56722142", "tone": "accent" },
+            { "key": "SERVER", "value": "EN", "tone": "gold" }
+        ]
+    }
 }

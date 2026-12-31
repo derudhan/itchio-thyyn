@@ -146,3 +146,53 @@
         </div>
     </div>
 </div>
+
+<div class="custom-myrtle">
+    <div class="custom-myrtle-head">
+        <div class="custom-myrtle-head-left">
+            <span class="custom-myrtle-tag">{{myrtle.tag}}</span>
+            <a
+                class="custom-myrtle-url"
+                href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
+                target="_blank"
+                rel="noopener"
+            >
+                myrtle.moe/user/{{doctor.myrtleUid}}
+            </a>
+        </div>
+        <span class="custom-myrtle-badge">{{myrtle.badge}}</span>
+    </div>
+
+    <div class="custom-myrtle-body">
+        <a
+            class="custom-myrtle-card"
+            href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
+            target="_blank"
+            rel="noopener"
+        >
+            <img src="https://myrtle.moe/api/og/user/{{doctor.myrtleUid}}?v={{doctor.myrtleCardVersion}}">
+        </a>
+
+        <div class="custom-myrtle-panel">
+            <div class="custom-myrtle-status">
+                <span class="custom-myrtle-dot"></span>
+                <span>{{myrtle.status}}</span>
+            </div>
+
+            <div class="custom-myrtle-rows">
+                <!-- @myrtle-rows -->
+            </div>
+
+            <div class="custom-myrtle-note">{{myrtle.note}}</div>
+
+            <a
+                class="custom-myrtle-cta"
+                href="https://myrtle.moe/user/{{doctor.myrtleUid}}"
+                target="_blank"
+                rel="noopener"
+            >
+                {{myrtle.ctaLabel}}
+            </a>
+        </div>
+    </div>
+</div>

@@ -25,6 +25,12 @@ interface MedalItem {
     title?: string;
 }
 
+interface MyrtleRow {
+    key: string;
+    value: string;
+    tone?: 'gold' | 'accent';
+}
+
 interface ProfileData {
     nav: {
         handle: string;
@@ -66,6 +72,14 @@ interface ProfileData {
     };
     featured: FeaturedItem[];
     medals: MedalItem[];
+    myrtle: {
+        tag: string;
+        badge: string;
+        status: string;
+        ctaLabel: string;
+        rows: MyrtleRow[];
+    };
+    note: string;
 }
 
 const SRC_DIR = resolve(import.meta.dirname, '..');
@@ -163,6 +177,17 @@ export function renderContent(): string {
             data.businessCard.assistant.showImage && data.businessCard.assistant.image
                 ? `<div class="custom-biz-operator-stage"><img class="custom-biz-operator" src="${esc(data.businessCard.assistant.image)}"></div>`
                 : '',
+        'myrtle-rows': data.myrtle.rows
+            .map((r) => {
+                const tone = r.tone ? ` custom-tone-${esc(r.tone)}` : '';
+                return (
+                    `<div class="custom-myrtle-row">` +
+                    `<span class="custom-myrtle-row-k">${esc(r.key)}</span>` +
+                    `<span class="custom-myrtle-row-v${tone}">${esc(r.value)}</span>` +
+                    `</div>`
+                );
+            })
+            .join('\n'),
     };
 
     return template
