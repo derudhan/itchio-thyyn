@@ -11,7 +11,7 @@
         "assistant": {
             "name": "Raidian",
             "showImage": true,
-            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/assistant.png"
+            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/assistant.webp"
         },
         "studio": {
             "useImage": true,
@@ -48,7 +48,7 @@
         "roles": "Indie Game Developer",
         "myrtleUid": "56722142",
         "myrtleCardVersion": "1lqc8of",
-        "avatar": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/profile.png",
+        "avatar": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/profile.webp",
         "watermark": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/rhodes-emblem.webp"
     },
     "featured": [
@@ -73,11 +73,11 @@
     ],
     "medals": [
         {
-            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/medals/1yr.png",
+            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/medals/1yr.webp",
             "title": "1st Year — One Year of Tenacity"
         },
         {
-            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/medals/2yr.png",
+            "image": "https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/medals/2yr.webp",
             "title": "2nd Year — A Lookback On Two Years"
         },
         {
@@ -97,5 +97,11 @@
             { "key": "UID", "value": "56722142", "tone": "accent" },
             { "key": "SERVER", "value": "EN", "tone": "gold" }
         ]
+    },
+    "footer": {
+        "eyebrow": "PRTS // END OF DOSSIER · UID 56722142",
+        "title": "THYYN#2139 // DOTRMD ARCHIVE",
+        "sourceLabel": "SOURCE CODE ↗",
+        "sourceUrl": "https://github.com/derudhan/itchio-thyyn"
     }
 }

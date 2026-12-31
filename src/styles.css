@@ -44,11 +44,6 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: FA;
-    src: url('https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/dist/i.woff2') format('woff2');
-}
-
 body,
 .user_page_wrap {
     font-family: var(--font-sans);
@@ -57,7 +52,9 @@ body,
 }
 
 .user_page {
+    position: relative;
     max-width: 1200px;
+    padding-bottom: 200px;
     margin: auto;
     overflow: hidden;
     background-color: var(--bg-carbon);
@@ -475,7 +472,7 @@ a {
             & > .custom-biz-progress-key {
                 display: flex;
                 align-items: center;
-                padding: 0 20px 0 2px;
+                padding: 0 28px 0 6px;
                 font-size: 16px;
                 font-weight: 400;
                 color: var(--text-ink);
@@ -975,27 +972,6 @@ a {
                 letter-spacing: 2px;
                 opacity: 0.45;
             }
-
-            & > .custom-medals-wrench {
-                position: absolute;
-                right: 0;
-                bottom: 0;
-                display: flex;
-                align-items: flex-end;
-                justify-content: flex-end;
-                width: 34px;
-                height: 34px;
-                padding: 5px;
-                background-color: rgb(10 11 13 / 85%);
-                clip-path: polygon(100% 0, 100% 100%, 0 100%);
-
-                & > img {
-                    display: block;
-                    width: 13px;
-                    height: 13px;
-                    opacity: 0.9;
-                }
-            }
         }
     }
 }
@@ -1202,8 +1178,6 @@ a {
 
 /* section 4 */
 
-/* section 4 */
-
 .custom-archive-head {
     box-sizing: border-box;
     padding: 40px 40px 0;
@@ -1312,7 +1286,7 @@ a {
 
             &::after {
                 position: absolute;
-                top: -68px;
+                top: -73px;
                 right: 0;
                 font-family: var(--font-display);
                 font-size: 12px;
@@ -1483,6 +1457,527 @@ a {
                     }
                 }
             }
+        }
+    }
+}
+
+/* section 5 */
+
+.custom-footer {
+    position: absolute;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    height: 200px;
+    padding: 0 40px;
+    overflow: hidden;
+    text-align: left;
+    background-color: var(--bg-footer);
+
+    &::before {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 2;
+        height: 3px;
+        content: '';
+        background: linear-gradient(to right, var(--accent) 50%, var(--text) 50%);
+    }
+
+    &::after {
+        position: absolute;
+        right: 260px;
+        bottom: -28px;
+        z-index: 0;
+        width: 220px;
+        height: 186px;
+        pointer-events: none;
+        content: '';
+        background: url('https://cdn.jsdelivr.net/gh/derudhan/itchio-thyyn@main/assets/icons/rhodes-emblem.webp')
+            no-repeat center / contain;
+        opacity: 0.05;
+    }
+
+    & > .custom-footer-info {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+
+        & > .custom-footer-eyebrow {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            opacity: 0.32;
+        }
+
+        & > .custom-footer-title {
+            margin-top: 6px;
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text);
+            letter-spacing: 1.4px;
+        }
+
+        & > .custom-footer-sub {
+            margin-top: 8px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
+
+            & > a {
+                color: var(--text);
+                text-decoration-color: rgb(255 255 255 / 32%);
+                transition:
+                    color 0.15s ease,
+                    text-decoration-color 0.15s ease;
+
+                &:hover {
+                    color: var(--accent);
+                    text-decoration-color: var(--accent);
+                }
+            }
+        }
+    }
+
+    & > .custom-footer-actions {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-shrink: 0;
+        gap: 14px;
+        align-items: center;
+
+        & > .custom-footer-cta {
+            display: inline-block;
+            padding: 10px 16px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text);
+            letter-spacing: 0.9px;
+            text-decoration: none;
+            background-color: var(--accent);
+            transition: filter 0.15s ease;
+
+            &:hover {
+                filter: brightness(1.15);
+            }
+        }
+
+        & > .custom-footer-ver {
+            display: inline-block;
+            padding: 9px 12px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text);
+            letter-spacing: 0.6px;
+            background-color: var(--bg-panel);
+            border: 1px solid rgb(255 255 255 / 20%);
+        }
+    }
+}
+
+.user_page_wrap > .footer {
+    box-sizing: border-box;
+    max-width: 1200px;
+    padding: 12px 40px;
+    margin: 0 auto;
+    font-size: 11px;
+    color: var(--text-muted);
+    background-color: transparent;
+    opacity: 0.45;
+
+    & a {
+        color: var(--text-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--accent);
+        }
+    }
+}
+
+/* responsive */
+
+@media (width <= 1140px) {
+    .custom-biz {
+        min-height: 675px;
+        aspect-ratio: auto;
+    }
+
+    .custom-myrtle > .custom-myrtle-body {
+        & > .custom-myrtle-card {
+            flex: 1 1 56%;
+            align-self: center;
+        }
+
+        & > .custom-myrtle-panel {
+            flex: 1 1 40%;
+        }
+    }
+}
+
+@media (width <= 960px) {
+    #profile_header > .text_header {
+        padding: 24px 24px 0;
+    }
+
+    .custom-nav {
+        padding: 10px 24px;
+    }
+
+    .custom-biz {
+        flex-direction: column;
+        gap: 28px;
+        min-height: 0;
+        padding: 28px 24px 32px;
+
+        & > .custom-biz-operator-stage {
+            opacity: 0.55;
+            mask-image: linear-gradient(to right, transparent 40px, #000 220px);
+
+            & > .custom-biz-operator {
+                inset: 0 -40px auto auto;
+                height: 460px;
+                scale: 1.35;
+            }
+        }
+
+        & > .custom-biz-right {
+            width: 100%;
+
+            & > .custom-id-card {
+                height: auto;
+                min-height: 148px;
+            }
+
+            & > .custom-featured-card {
+                justify-content: space-between;
+                height: auto;
+
+                & > .custom-featured-slots {
+                    flex: 1;
+                    justify-content: flex-end;
+                }
+            }
+
+            & > .custom-medals-card {
+                height: auto;
+                min-height: 180px;
+            }
+        }
+    }
+
+    .custom-myrtle {
+        padding: 20px 24px 24px;
+
+        & > .custom-myrtle-body {
+            flex-direction: column;
+            gap: 20px;
+
+            & > .custom-myrtle-card {
+                flex: none;
+                width: 100%;
+            }
+        }
+    }
+
+    .custom-archive-head {
+        padding: 32px 24px 0;
+    }
+
+    .custom-footer {
+        padding: 0 24px;
+    }
+
+    .user_page_wrap {
+        & .user_page .game_column {
+            padding: 24px 24px 48px;
+
+            & > .user_game_grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+
+                &::after {
+                    top: -69px;
+                }
+            }
+        }
+
+        & > .footer {
+            padding: 12px 24px;
+        }
+    }
+}
+
+@media (width <= 600px) {
+    .user_page {
+        padding-bottom: 240px;
+    }
+
+    #profile_header {
+        height: 150px;
+
+        &::before {
+            right: 16px;
+            width: 140px;
+            height: 124px;
+        }
+
+        & > .text_header {
+            padding: 20px 16px 0;
+
+            &::after {
+                font-size: 10px;
+                letter-spacing: 0.8px;
+            }
+
+            & > h1 {
+                margin-top: 10px;
+                font-size: 38px;
+                line-height: 46px;
+                letter-spacing: 3px;
+            }
+        }
+    }
+
+    .custom-nav {
+        padding: 10px 16px;
+    }
+
+    .custom-biz {
+        padding: 24px 16px 28px;
+
+        & > .custom-biz-left {
+            & > .custom-biz-progress {
+                height: 32px;
+
+                & > .custom-biz-progress-key {
+                    padding: 0 22px 0 6px;
+                    font-size: 13px;
+                }
+
+                & > .custom-biz-progress-dept {
+                    margin-left: -19px;
+
+                    & > .custom-biz-progress-icon {
+                        height: 32px;
+                    }
+
+                    & > .custom-biz-progress-dept-text {
+                        height: 32px;
+
+                        & > .custom-biz-dept-line {
+                            font-size: 11px;
+                        }
+
+                        & > .custom-biz-dept-tag {
+                            font-size: 6px;
+                        }
+                    }
+                }
+            }
+
+            & > .custom-biz-chips {
+                grid-template-columns: repeat(4, max-content);
+            }
+        }
+
+        & > .custom-biz-right {
+            gap: 16px;
+
+            & > .custom-id-card {
+                gap: 16px;
+                padding: 16px;
+
+                & > .custom-id-avatar-wrap {
+                    width: 92px;
+                    height: 92px;
+
+                    & > .custom-id-lv {
+                        top: -16px;
+                        left: -16px;
+                        width: 46px;
+                        height: 46px;
+                        border-width: 2.5px;
+
+                        & > .custom-id-lv-num {
+                            font-size: 19px;
+                        }
+
+                        & > .custom-id-lv-lbl {
+                            font-size: 10px;
+                        }
+                    }
+                }
+
+                & > .custom-id-info > .custom-id-name {
+                    font-size: 20px;
+                }
+            }
+
+            & > .custom-featured-card {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+                padding: 14px;
+
+                & > .custom-featured-label {
+                    flex-direction: row;
+                    gap: 10px;
+                    justify-content: flex-start;
+                    width: auto;
+                    height: auto;
+                    text-align: left;
+
+                    & > .custom-featured-refresh {
+                        display: none;
+                    }
+
+                    & > .custom-featured-icon {
+                        height: 22px;
+                        margin-bottom: 0;
+                    }
+                }
+
+                & > .custom-featured-slots {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 8px;
+
+                    & > .custom-featured-slot {
+                        width: auto;
+                        height: auto;
+                        aspect-ratio: 1;
+                    }
+                }
+            }
+
+            & > .custom-medals-card {
+                min-height: 150px;
+                padding: 12px;
+
+                & > .custom-medals-row {
+                    & > .custom-medal,
+                    & > .custom-medal-img {
+                        width: 68px;
+                        height: 78px;
+                    }
+
+                    & > .custom-medal-img > img {
+                        width: 82px;
+                        height: 82px;
+                    }
+                }
+
+                & > .custom-medals-row-offset {
+                    margin-top: -16px;
+                }
+
+                & > .custom-medals-shift-l {
+                    transform: translateX(-18px);
+                }
+
+                & > .custom-medals-shift-r {
+                    transform: translateX(18px);
+                }
+            }
+        }
+    }
+
+    .custom-myrtle {
+        padding: 18px 16px 22px;
+
+        & > .custom-myrtle-body > .custom-myrtle-panel {
+            padding: 16px;
+        }
+    }
+
+    .custom-archive-head {
+        padding: 28px 16px 0;
+
+        & > .custom-archive-bar {
+            padding-bottom: 14px;
+
+            & > .custom-archive-progress {
+                height: 34px;
+
+                & > .custom-archive-key {
+                    padding: 0 24px 0 8px;
+                    font-size: 16px;
+                }
+
+                & > .custom-archive-dept {
+                    margin-left: -20px;
+
+                    & > .custom-archive-icon {
+                        height: 34px;
+                    }
+
+                    & > .custom-archive-dept-text {
+                        height: 34px;
+
+                        & > .custom-archive-dept-line {
+                            font-size: 12px;
+                        }
+
+                        & > .custom-archive-dept-tag {
+                            font-size: 6.5px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .custom-footer {
+        flex-direction: column;
+        gap: 18px;
+        align-items: flex-start;
+        justify-content: center;
+        height: 240px;
+        padding: 24px 16px;
+
+        &::after {
+            right: -18px;
+            bottom: -20px;
+            width: 170px;
+            height: 144px;
+        }
+
+        & > .custom-footer-info > .custom-footer-title {
+            font-size: 20px;
+        }
+    }
+
+    .user_page_wrap {
+        & .user_page .game_column {
+            padding: 20px 16px 40px;
+
+            & > .user_game_grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+
+                &::after {
+                    top: -59px;
+                    font-size: 11px;
+                }
+            }
+        }
+
+        & > .footer {
+            padding: 12px 16px;
         }
     }
 }

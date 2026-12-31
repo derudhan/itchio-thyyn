@@ -1,12 +1,12 @@
 {
     "itchUsername": "thyyn",
-    "version": "x.0.0",
+    "version": "1.0.0",
     "name": "thyyn-itchio-profile",
     "description": "HTML & CSS source code and build pipelines for my itch.io profile page's content.",
     "author": {
         "name": "Thyyn",
         "email": "71202735+derudhan@users.noreply.github.com",
-        "url": "https:derudhan.co.id"
+        "url": "https://derudhan.my.id/"
     },
     "homepage": "https://github.com/derudhan/itchio-thyyn#readme",
     "license": "MIT",
@@ -24,6 +24,7 @@
         "build": "bun src/scripts/build.ts",
         "publish": "bun src/scripts/publish.ts",
         "subset-icons": "python src/scripts/subset-icons.py",
+        "optimize:assets": "bun src/scripts/optimize-assets.ts",
         "lint:scripts": "eslint --config src/config/eslint.config.ts .",
         "lint:styles": "stylelint --config src/config/stylelint.config.ts src/styles.css",
         "lint:html": "eslint --config src/config/eslint.html.config.ts src/content.html",
