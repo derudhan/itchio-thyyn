@@ -1,6 +1,6 @@
 {
     "itchUsername": "thyyn",
-    "version": "1.14.2",
+    "version": "x.0.0",
     "name": "thyyn-itchio-profile",
     "description": "HTML & CSS source code and build pipelines for my itch.io profile page's content.",
     "author": {
@@ -11,6 +11,7 @@
     "homepage": "https://github.com/derudhan/itchio-thyyn#readme",
     "license": "MIT",
     "private": true,
+    "type": "module",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/derudhan/itchio-thyyn.git"
