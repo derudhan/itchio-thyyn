@@ -19,5 +19,6 @@
             "source.fixAll.stylelint": "explicit"
         }
     },
-    "stylelint.configFile": "src/config/stylelint.config.ts"
+    "stylelint.configFile": "src/config/stylelint.config.ts",
+    "folder-color.pathColors": []
 }
