@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 36" fill="none">
+    <!-- Left half of a tactical optical disc / UMD data reel sliced cleanly down x=22 -->
+    <path
+        fill="#fff"
+        fill-rule="evenodd"
+        d="M22 2.5H7L2 7.5V15.4L3.6 16.8V19.2L2 20.6V28.5L7 33.5H22V22.8A4.8 4.8 0 0 1 22 13.2V2.5ZM5.4 7.6H8.8L5.4 11V7.6ZM18.8 7.6A10.9 10.9 0 0 0 11.4 15.4L13.5 16.1A8.7 8.7 0 0 1 19.4 9.8L18.8 7.6ZM13.5 19.9L11.4 20.6A10.9 10.9 0 0 0 18.8 28.4L19.4 26.2A8.7 8.7 0 0 1 13.5 19.9Z"
+    />
+</svg>
