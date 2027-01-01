@@ -1,6 +1,6 @@
 {
     "nav": {
-        "links": [{ "label": "derudhan.my.id/", "url": "https://derudhan.my.id/" }],
+        "links": [],
         "cta": {
             "label": "github.com/derudhan ↗",
             "url": "https://github.com/derudhan"
